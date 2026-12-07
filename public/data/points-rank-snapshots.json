@@ -1,17 +1,5 @@
 [
   {
-    "t": "2026-10-05T16:26:12Z",
-    "ranks": {
-      "Stefan Volland": 1,
-      "Guido Halter": 2,
-      "Marcel Spirig": 3,
-      "Herbert Stoffel": 4,
-      "Werner Rissi": 5,
-      "Andreas Graf": 6,
-      "Johannes Widmer": 7
-    }
-  },
-  {
     "t": "2026-10-06T14:55:17Z",
     "ranks": {
       "Stefan Volland": 1,
@@ -763,5 +751,18 @@
   {
     "t": "2026-12-06T02:29:01Z",
     "ranks": {}
+  },
+  {
+    "t": "2026-12-07T02:42:49Z",
+    "ranks": {
+      "Guido Halter": 1,
+      "Stefan Volland": 2,
+      "Johannes Widmer": 3,
+      "Marcel Spirig": 4,
+      "Herbert Stoffel": 5,
+      "Werner Rissi": 6,
+      "Andreas Graf": 7,
+      "Stefanie  Hautle": 8
+    }
   }
 ]
