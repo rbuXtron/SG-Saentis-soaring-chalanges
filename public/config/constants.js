@@ -68,7 +68,8 @@ export const AIRCRAFT_DMST_INDEX = {
   "L-13 Blaník": 76,
   "Pilatus B4 FG": 76,
   "Ventus 2cM 18m": 120,
-  "Nimbus 4DM" : 123
+  "Nimbus 4DM" : 123,
+  "ASK 21": 92
 };
 
 /**
