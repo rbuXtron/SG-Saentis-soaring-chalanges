@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "season_label": "2026/2027",
-  "generated": "2026-12-07 10:58",
+  "generated": "2026-12-08 01:55",
   "pilots": {
     "9604": {
       "userId": 9604,
@@ -26,7 +26,7 @@
       "seasonBadgeCount": 0,
       "badgeCount": 0,
       "weightedBadgeCount": 0,
-      "allTimeBadgeCount": 30,
+      "allTimeBadgeCount": 0,
       "badgeCategoryCount": 0,
       "multiLevelCount": 0,
       "singleLevelCount": 0,
