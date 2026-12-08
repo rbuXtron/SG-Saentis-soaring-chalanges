@@ -754,7 +754,16 @@
     }
   },
   {
-    "t": "2026-12-08T07:10:46Z",
-    "ranks": {}
+    "t": "2026-12-08T16:50:29Z",
+    "ranks": {
+      "Stefan Volland": 1,
+      "Johannes Widmer": 2,
+      "Guido Halter": 3,
+      "Marcel Spirig": 4,
+      "Herbert Stoffel": 5,
+      "Werner Rissi": 6,
+      "Andreas Graf": 7,
+      "Stefanie  Hautle": 8
+    }
   }
 ]
