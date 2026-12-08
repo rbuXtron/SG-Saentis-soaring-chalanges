@@ -157,8 +157,9 @@ export function renderBadgeRanking(pilots, containerId = 'badge-ranking-containe
     `;
     container.appendChild(header);
 
-    const allTimeBand = createAllTimeBand(pilots);
-    if (allTimeBand) container.appendChild(allTimeBand);
+    // Saison-Podium (Top 3) im Cup-Stil statt der früheren "Über alles"-Rangierung
+    const podium = createSeasonPodium(pilotsWithBadges, seasonInfo);
+    if (podium) container.appendChild(podium);
 
     // Rangliste als Karten (gleicher Stil wie der Säntis Cup)
     const list = createBadgeList(pilotsWithBadges, seasonInfo, deltaMap);
@@ -239,8 +240,8 @@ function pilotScore(p, seasonInfo) {
 function fmtScore(v, seasonInfo) {
     return isWeightedSeason(seasonInfo) ? Number(v || 0).toFixed(1) : String(v || 0);
 }
-// "Über alles"-Top-3 (ungewichtete Gesamt-Badges) als Podium — gleicher Stil
-// wie das Säntis-Cup-Podium (Klassen aus cup-layout.css, .cup-wrap liefert die Tokens).
+// Podium im Säntis-Cup-Stil (Klassen aus cup-layout.css, .cup-wrap liefert die Tokens).
+// Wird für das Saison-Podium der Badge-Award-Wertung verwendet.
 function _btInitials(name) {
     const parts = (name || '').trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return '?';
@@ -254,9 +255,8 @@ function _btAvatarUrl(p) {
     if (/^https?:\/\//.test(a)) return a;
     return 'https://weglidefiles.b-cdn.net/' + String(a).replace(/^\/+/, '');
 }
-function _btPodCard(p, cls, medal) {
+function _btPodCard(p, cls, medal, valStr, unitStr) {
     const nameBreak = (p.name || '').replace(/ (?=[^ ]+$)/, '<br>');
-    const val = p.allTimeBadgeCount || 0;
     const uid = p.userId || p.user_id || p.id || '';
     const url = _btAvatarUrl(p);
     const img = url
@@ -272,8 +272,8 @@ function _btPodCard(p, cls, medal) {
             ${img}
           </div>
           <div class="pn">${nameBreak}</div>
-          <div class="pts tnum">${val}</div>
-          <div class="u">Badges</div>
+          <div class="pts tnum">${valStr}</div>
+          <div class="u">${unitStr}</div>
         </div>`;
 }
 // Podium-Fotos nachladen (Club-Liste liefert kein image -> user/<id> via Proxy),
@@ -302,22 +302,23 @@ async function _btEnrichAvatars(el, top) {
         wrap.appendChild(img);
     }
 }
-function createAllTimeBand(pilots) {
-    const top = [...pilots]
-        .filter(p => (p.allTimeBadgeCount || 0) > 0)
-        .sort((a, b) => ((b.allTimeBadgeCount || 0) - (a.allTimeBadgeCount || 0)) || ((a.userId || 0) - (b.userId || 0)))
-        .slice(0, 3);
+// Saison-Podium (Top 3 der Badge-Award-Wertung) im Cup-Stil — ersetzt die frühere
+// "Über alles"-Rangierung. Rangfolge = gewichtete Saison-Punkte (ab 2027), sonst Badges.
+function createSeasonPodium(pilotsWithBadges, seasonInfo) {
+    const top = (pilotsWithBadges || []).slice(0, 3);
     if (!top.length) return null;
 
+    const unit = isWeightedSeason(seasonInfo) ? 'Pkt' : 'Badges';
+    const val = (p) => fmtScore(pilotScore(p, seasonInfo), seasonInfo);
+
     const el = document.createElement('div');
-    el.className = 'cup-wrap badge-alltime-podium';
+    el.className = 'cup-wrap badge-season-podium';
     el.style.marginBottom = '28px';
     el.innerHTML = `
-        <div class="cup-sectlabel">Über alles · meiste Badges seit Beginn</div>
         <div class="cup-podium">
-          ${top[1] ? _btPodCard(top[1], 'two', '2.') : '<div class="pod placeholder"></div>'}
-          ${_btPodCard(top[0], 'one', '1.')}
-          ${top[2] ? _btPodCard(top[2], 'three', '3.') : '<div class="pod placeholder"></div>'}
+          ${top[1] ? _btPodCard(top[1], 'two', '2.', val(top[1]), unit) : '<div class="pod placeholder"></div>'}
+          ${_btPodCard(top[0], 'one', '1.', val(top[0]), unit)}
+          ${top[2] ? _btPodCard(top[2], 'three', '3.', val(top[2]), unit) : '<div class="pod placeholder"></div>'}
         </div>`;
 
     setTimeout(() => _btEnrichAvatars(el, top), 50);
