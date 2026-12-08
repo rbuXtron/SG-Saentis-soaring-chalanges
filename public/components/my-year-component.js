@@ -44,15 +44,8 @@ function initialsOf(name) {
 
 async function loadPhoto(pilot, imgEl) {
   if (!imgEl) return;
+  // Kein Live-Abruf mehr: Foto kommt aus den vorberechneten Daten (user.image).
   let img = pilot.avatar || pilot.image;
-  if (!img) {
-    const uid = pilot.userId || pilot.user_id || pilot.id;
-    if (!uid) return;
-    try {
-      const res = await fetch(`/api/proxy?path=user/${uid}`, { cache: 'force-cache' });
-      if (res.ok) { const u = await res.json(); if (u && u.image) pilot.avatar = img = u.image; }
-    } catch (_) { return; }
-  }
   if (!img) return;
   const url = /^https?:\/\//.test(img) ? img : 'https://weglidefiles.b-cdn.net/' + String(img).replace(/^\/+/, '');
   imgEl.onerror = () => imgEl.remove();

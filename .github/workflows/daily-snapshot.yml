@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Persistenter Cache: nach dem Erstlauf werden nur neue Fluege geladen.
+      # Persistenter Cache: Badge-Katalog u.ae. werden nicht jedes Mal neu geholt.
       - name: Restore WeGlide cache
         uses: actions/cache@v5
         with:
@@ -36,14 +36,20 @@ jobs:
           restore-keys: |
             weglide-cache-
 
+      # Direkter Zugriff auf api.weglide.org mit persoenlichem API-Key (X-API-Key).
+      # Key liegt NUR als Repo-Secret (Settings -> Secrets and variables -> Actions
+      # -> New repository secret -> WEGLIDE_API_KEY). KEIN oeffentlicher Proxy mehr.
+      # Sonntags zusaetzlich ein Voll-Abgleich (--full), sonst nur aktive Piloten.
       - name: Build snapshot (Saison-Datei + Light-Level-Snapshot + Rang-Snapshots)
         env:
-          PROXY_URL: ${{ vars.PROXY_URL }}
+          WEGLIDE_API_KEY: ${{ secrets.WEGLIDE_API_KEY }}
         run: |
+          FULL=""
+          [ "$(date -u +%u)" = "7" ] && FULL="--full"
           python weglide_snapshot_club.py \
             --club 1281 \
-            --proxy "${PROXY_URL:-https://sgsaentiscup.vercel.app/api/proxy}" \
-            --out-dir public/data
+            --out-dir public/data \
+            $FULL
 
       - name: Build badge history (Level-Verlauf aus dem Tagesarchiv)
         run: |
