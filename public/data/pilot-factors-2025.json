@@ -124,6 +124,12 @@
             "factor": 1.6,
             "bestDistance": 350,
             "lastUpdated": "2025-09-30"
+        },
+        "1713":{
+            "name": "Rolf König",
+            "factor": 1.2,
+            "bestDistance": 853,
+            "lastUpdated": "2025-09-30"
         }
     }
 }
