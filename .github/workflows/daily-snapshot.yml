@@ -63,7 +63,16 @@ jobs:
           [ -f public/data/badge-history-backfill.json ] && git add public/data/badge-history-backfill.json || true
           if git diff --cached --quiet; then
             echo "Keine Aenderungen."
-          else
-            git commit -m "Badge-Snapshot $(date -u +%F)"
-            git push
+            exit 0
           fi
+          git commit -m "Badge-Snapshot $(date -u +%F)"
+          # Push-fest gegen parallele Pushs (andere Laeufe/Merges auf main):
+          # bei Ablehnung Remote-Stand rebasen (unsere frisch erzeugten Daten
+          # gewinnen) und erneut versuchen.
+          for i in 1 2 3 4 5; do
+            if git push; then echo "Push OK (Versuch $i)"; exit 0; fi
+            echo "Push abgelehnt - hole Remote-Stand und versuche erneut ($i)..."
+            git pull --rebase --strategy-option=theirs origin main || git rebase --abort
+            sleep $((i * 3))
+          done
+          echo "Push nach mehreren Versuchen fehlgeschlagen"; exit 1
