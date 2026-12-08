@@ -98,60 +98,77 @@ function debug(...args) {
 // HAUPTEXPORT - Saison-basiertes Datenladen
 // =============================================================================
 
+// ------------------------------------------------------------------
+// Saison-Flüge + aktive Piloten aus der vorberechneten Datei
+// season-flights-<N>.json lesen (kein Live-WeGlide mehr).
+// Die Datei wird 1x/Tag vom Python-Job (mit API-Key) erzeugt und enthält
+// pro Flug u.a. user{id,name,image}, contest, aircraft, takeoff_airport,
+// co_user, scoring_date/takeoff_time/landing_time — genau die Felder, die
+// processFlightData()/processMemberData() brauchen.
+// ------------------------------------------------------------------
+async function loadSeasonFlightsFromJSON(seasonYear) {
+  try {
+    const res = await fetch(`./data/season-flights-${seasonYear}.json`, { cache: 'no-store' });
+    if (!res.ok) {
+      console.warn(`⚠️ season-flights-${seasonYear}.json nicht ladbar (HTTP ${res.status})`);
+      return { flights: [], members: [] };
+    }
+    const doc = await res.json();
+    const flights = Array.isArray(doc.flights) ? doc.flights : [];
+    const mmap = new Map();
+    for (const f of flights) {
+      const u = f && f.user;
+      if (u && u.id != null && !mmap.has(u.id)) {
+        mmap.set(u.id, { id: u.id, name: u.name, image: u.image || null });
+      }
+    }
+    console.log(`✅ Vorberechnete Saison-Flüge: ${flights.length} Flüge, ${mmap.size} Piloten (Saison ${seasonYear})`);
+    return { flights, members: Array.from(mmap.values()) };
+  } catch (e) {
+    console.warn('⚠️ season-flights-Datei nicht ladbar:', e);
+    return { flights: [], members: [] };
+  }
+}
+
 export async function fetchAllWeGlideDataForSeason(seasonYear = '2026') {
   try {
-    const seasonString = seasonYear === '2026' ? '2025/2026' : '2024/2025';
-
-    debug('====================================');
-    debug(`🚀 Lade Daten für Saison ${seasonString}`);
-    debug(`📅 API-Parameter: season_in=${seasonYear}`);
-    debug('====================================');
-
-    // 1. Club-Daten laden
-    //const clubData = await apiClient.fetchClubData();
-    //const members = clubData.user || [];
-    const { members, flights, flightsByUser } = await apiClient.fetchActiveClubMembersForSeason(parseInt(seasonYear));
-    console.log(`✅ Verarbeite ${members.length} aktive Piloten (statt alle Club-Mitglieder)`);
-
-    //debug('Mitglieder:', members);
-    const clubData = await apiClient.fetchClubData();
-    const allMembersRaw = clubData.user || [];
-    console.log(`📊 ${allMembersRaw.length} Club-Mitglieder gefunden`);
-
-    // Ausgetretene / nicht zu wertende Piloten für diese Saison herausfiltern
-    const excluded = await loadExcludedPilots();
     const sy = parseInt(seasonYear);
+    const seasonString = `${sy - 1}/${sy}`;
+
+    debug('====================================');
+    debug(`🚀 Lade Daten für Saison ${seasonString} (vorberechnete JSON, kein Live-WeGlide)`);
+    debug('====================================');
+
+    // 1. Saison-Flüge + aktive Piloten aus season-flights-<N>.json
+    const { flights: seasonFlights, members: activeMembers } = await loadSeasonFlightsFromJSON(sy);
+    console.log(`✅ ${activeMembers.length} Piloten mit Flügen in Saison ${seasonString}`);
+
+    // 2. Ausgetretene / nicht zu wertende Piloten für diese Saison herausfiltern
+    const excluded = await loadExcludedPilots();
     const keep = (mem) => !(excluded.has(mem.id) && sy >= excluded.get(mem.id));
-    const allMembers = allMembersRaw.filter(keep);
-    const membersActive = (members || []).filter(keep);
-    if (allMembersRaw.length !== allMembers.length) {
-      console.log(`🚫 ${allMembersRaw.length - allMembers.length} Pilot(en) in Saison ${seasonString} ausgeschlossen`);
+    const allMembers = activeMembers.filter(keep);
+    if (activeMembers.length !== allMembers.length) {
+      console.log(`🚫 ${activeMembers.length - allMembers.length} Pilot(en) in Saison ${seasonString} ausgeschlossen`);
     }
 
-    // 2. Lade NUR Flüge der gewählten Saison
-    const seasonFlights = await loadFlightsForSeason(allMembers, parseInt(seasonYear), seasonString);
+    // 3. Historische Pilotenfaktoren (Vorsaison) aus JSON
+    const historicalFactors = await loadPilotFactorsFromJSON(sy);
 
-
-    // 3. Lade Sprint-Daten
-    console.log('📊 Lade Sprint-Daten...');
-    const sprintData = await sprintDataService.loadAllMembersSprints(membersActive, parseInt(seasonYear));
-    console.log(`✅ ${sprintData.length} Sprints geladen`);
-
-    // 4. Lade historische Pilotenfaktoren aus JSON
-    const historicalFactors = await loadPilotFactorsFromJSON(seasonYear);
-
-    // 5. Verarbeite Mitglieder
+    // 4. Verarbeite Mitglieder: Cup-Punkte client-seitig aus den vorberechneten
+    //    Flügen (identische Logik), Badges aus season-badges-<N>.json.
+    //    Sprints haben derzeit keine vorberechnete Quelle -> leer (degradiert sauber).
+    const sprintData = [];
     const processedMembers = await processMembers(
       allMembers,
       seasonFlights,
       sprintData,
       historicalFactors,
-      parseInt(seasonYear)
+      sy
     );
 
-    // 6. Berechne Statistiken
+    // 5. Statistiken
     const stats = calculateSeasonStatistics(processedMembers, seasonString);
-    const sprintStats = sprintDataService.generateSprintStatistics(sprintData, parseInt(seasonYear));
+    const sprintStats = sprintDataService.generateSprintStatistics(sprintData, sy);
 
     debug('✅ Datenverarbeitung abgeschlossen!');
     debug(`   → ${processedMembers.length} Piloten verarbeitet`);
@@ -162,7 +179,7 @@ export async function fetchAllWeGlideDataForSeason(seasonYear = '2026') {
       stats,
       sprintStats,
       season: seasonString,
-      seasonYear: parseInt(seasonYear),
+      seasonYear: sy,
       isComplete: true
     };
 

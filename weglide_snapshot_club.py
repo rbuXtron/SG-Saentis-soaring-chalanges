@@ -203,6 +203,85 @@ def club_pilots(c, club):
     return out, names
 
 
+# ---------------------------------------------------------------- B) Club-weite Saisonfluege (eine Abfrage) + Baseline-Lader
+def club_season_flights_full(c, club, season, window):
+    """Alle Saisonfluege des Clubs (club_id_in + season_in) als narrowed dicts.
+    EINE club-weite Abfrage (paginiert) statt pro Pilot -> wenige Requests.
+    Dient (a) als season-flights-<N>.json, (b) der Cup-Punkte-Berechnung,
+    (c) der Erkennung, welche Piloten seit dem letzten Lauf geflogen sind.
+    user enthaelt zusaetzlich 'image' (fuer Podium-Fotos ohne Live-Call)."""
+    lo, hi = window
+    out, skip = [], 0
+    for _ in range(80):
+        q = urllib.parse.urlencode({"club_id_in": club, "season_in": season,
+                                    "order_by": "-scoring_date", "not_scored": "false",
+                                    "limit": FLIGHT_PAGE, "skip": skip})
+        d = c.get(f"flight?{q}", allow_cache=False)
+        batch = d if isinstance(d, list) else ((d or {}).get("results") if isinstance(d, dict) else None)
+        if not batch:
+            break
+        for f in batch:
+            if not isinstance(f, dict):
+                continue
+            date = str(f.get("scoring_date") or f.get("takeoff_time") or "")[:10]
+            if not date or date < lo or date > hi:
+                continue
+            u = f.get("user") or {}
+            contest = f.get("contest") or {}
+            co = f.get("co_user")
+            out.append({
+                "id": f.get("id"),
+                "scoring_date": f.get("scoring_date"),
+                "takeoff_time": f.get("takeoff_time"),
+                "landing_time": f.get("landing_time"),
+                "contest": {"distance": contest.get("distance"), "speed": contest.get("speed"), "points": contest.get("points")},
+                "aircraft": {"name": (f.get("aircraft") or {}).get("name")},
+                "takeoff_airport": {"name": (f.get("takeoff_airport") or {}).get("name")},
+                "co_user": ({"name": co.get("name")} if isinstance(co, dict) else ({"name": co} if isinstance(co, str) else None)),
+                "story": f.get("story") or [],
+                "user": {"id": u.get("id"), "name": u.get("name"), "image": u.get("image")},
+            })
+        if len(batch) < FLIGHT_PAGE:
+            break
+        skip += FLIGHT_PAGE
+    return out
+
+
+def load_baseline_app_pilots(out_dir, season):
+    """season-badges-<N>.json -> {uid(str): app_pilot_dict} (Carry-over fuer inaktive Piloten)."""
+    try:
+        d = json.loads((Path(out_dir) / f"season-badges-{season}.json").read_text("utf-8"))
+        return d.get("pilots", {}) if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def load_baseline_flight_ids(out_dir, season):
+    """IDs aller Fluege aus season-flights-<N>.json -> set (Erkennung neuer Fluege)."""
+    ids = set()
+    try:
+        d = json.loads((Path(out_dir) / f"season-flights-{season}.json").read_text("utf-8"))
+        for f in (d.get("flights") or []):
+            if isinstance(f, dict) and f.get("id") is not None:
+                ids.add(f["id"])
+    except Exception:
+        pass
+    return ids
+
+
+def load_latest_levels(out_dir):
+    """Neueste badge-levels/<datum>.json -> {uid(str): {name, b}} (Carry-over der Light-Level)."""
+    lvdir = Path(out_dir) / "badge-levels"
+    try:
+        files = sorted(lvdir.glob("*.json"))
+        if not files:
+            return {}
+        d = json.loads(files[-1].read_text("utf-8"))
+        return d.get("pilots", {}) if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
 # ---------------------------------------------------------------- App-Wertung (wie calculateUserSeasonBadgesWithConfig)
 def season_of(dstr):
     y, m = int(dstr[:4]), int(dstr[5:7])
@@ -627,6 +706,9 @@ def main():
     ap.add_argument("--with-history", action="store_true",
                     help="zusaetzlich badge-history-latest.json via Flug-Scan (langsam).")
     ap.add_argument("--no-cache", action="store_true")
+    ap.add_argument("--full", action="store_true",
+                    help="Achievements fuer ALLE Piloten neu laden (statt nur fuer aktive). "
+                         "Fuer den Erstlauf oder einen woechentlichen Voll-Abgleich.")
     a = ap.parse_args()
 
     today = a.date or datetime.date.today().isoformat()
@@ -642,28 +724,8 @@ def main():
     multi, names, defs = badge_catalog(c)
     print(f"{len(multi)} Multi-Level-Badges im Katalog, {len(defs)} Definitionen")
 
-    if a.user:
-        pilots_ids, pnames = [a.user], {}
-    else:
-        pilots_ids, pnames = club_pilots(c, a.club)
-        print(f"{len(pilots_ids)} Piloten im Club")
-        excl = load_exclusions(Path(a.out_dir) / "excluded-pilots.json")
-        if excl:
-            before = len(pilots_ids)
-            pilots_ids = [u for u in pilots_ids if not (u in excl and season >= excl[u])]
-            if before != len(pilots_ids):
-                print(f"🚫 {before - len(pilots_ids)} Pilot(en) ausgeschlossen (Saison {season})")
-
-    app_pilots = {}
-    levels = {}        # Light-Level-Snapshot: uid -> {name, b:{bid:[level,flight_id,created]}}
-
-    def _load_pilot(uid):
-        """Ein Pilot: Achievements holen, App-Pilot bauen, Light-Level ableiten."""
-        ach = pilot_achievements(c, uid)
-        name = pnames.get(uid)
-        if not name:                                   # Name fehlt -> erst dann user/<uid>
-            name = (c.get(f"user/{uid}") or {}).get("name") or f"User {uid}"
-        ap_p = build_app_pilot(uid, name, ach, base.get(str(uid)), multi, defs, window)
+    # Light-Level aus einer Achievement-Liste ableiten (uid -> {bid:[level,flight_id,created]}).
+    def _levels_from_ach(ach):
         lv = {}
         for a2 in ach:
             bid = a2.get("badge_id")
@@ -676,17 +738,87 @@ def main():
             cur = lv.get(bid)
             if cur is None or L > cur[0]:
                 lv[bid] = [L, a2.get("flight_id"), str(a2.get("created") or "")[:10]]
-        return uid, name, ap_p, lv
+        return lv
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futs = {ex.submit(_load_pilot, uid): uid for uid in pilots_ids}
-        for i, fut in enumerate(as_completed(futs), 1):
-            uid, name, ap_p, lv = fut.result()
-            app_pilots[str(uid)] = ap_p
-            levels[str(uid)] = {"name": name, "b": lv}
-            print(f"  [{i:>2}/{len(pilots_ids)}] {name:<26} "
-                  f"badgeCount={ap_p['badgeCount']:>2}  Kat={ap_p['badgeCategoryCount']:>2}  "
-                  f"Gesamt={ap_p['allTimeBadgeCount']:>3}  [Req:{c.n}]")
+    app_pilots = {}
+    levels = {}        # Light-Level-Snapshot: uid -> {name, b:{bid:[level,flight_id,created]}}
+
+    # ---- Einzelpilot-Kontrolle (per-Pilot, schreibt nichts) --------------
+    if a.user:
+        ach = pilot_achievements(c, a.user)
+        nm = (c.get(f"user/{a.user}") or {}).get("name") or f"User {a.user}"
+        app_pilots[str(a.user)] = build_app_pilot(a.user, nm, ach, base.get(str(a.user)), multi, defs, window)
+        pilots_ids, pnames, club_flights = [a.user], {a.user: nm}, []
+    else:
+        # ---- B) Club-weite Saisonfluege: EINE Abfrage statt pro Pilot ----
+        print("🛰  Club-weite Saisonfluege laden (eine Abfrage, nicht pro Pilot) ...")
+        club_flights = club_season_flights_full(c, a.club, season, window)
+        pnames = {}
+        for f in club_flights:
+            u = f.get("user") or {}
+            if u.get("id") is not None:
+                pnames.setdefault(int(u["id"]), u.get("name"))
+        pilots_ids = list(pnames.keys())
+        print(f"   {len(club_flights)} Club-Fluege, {len(pilots_ids)} Piloten mit Fluegen  [Req:{c.n}]")
+
+        # Ausschlussliste anwenden (auf Piloten UND Fluege)
+        excl = load_exclusions(Path(a.out_dir) / "excluded-pilots.json")
+        if excl:
+            before = len(pilots_ids)
+            pilots_ids = [u for u in pilots_ids if not (u in excl and season >= excl[u])]
+            keep_ids = set(pilots_ids)
+            club_flights = [f for f in club_flights if (f.get("user") or {}).get("id") in keep_ids]
+            if before != len(pilots_ids):
+                print(f"🚫 {before - len(pilots_ids)} Pilot(en) ausgeschlossen (Saison {season})")
+
+        # Baseline fuer Carry-over
+        base_app = load_baseline_app_pilots(a.out_dir, season)
+        base_levels = load_latest_levels(a.out_dir)
+        base_ids = load_baseline_flight_ids(a.out_dir, season)
+
+        # Aktive Piloten = haben einen Flug, der noch nicht in der Baseline war
+        # (plus neue Piloten ohne Baseline-Eintrag). --full erzwingt alle.
+        if a.full or not base_ids:
+            active = set(pilots_ids)
+            print(f"   Voll-Refresh: {len(active)} Piloten (Achievements fuer alle)")
+        else:
+            active = set()
+            for f in club_flights:
+                if f.get("id") not in base_ids:
+                    uid = (f.get("user") or {}).get("id")
+                    if uid is not None:
+                        active.add(int(uid))
+            for uid in pilots_ids:
+                if str(uid) not in base_app:
+                    active.add(uid)
+            print(f"   {len(active)} aktive Pilot(en) seit letztem Lauf "
+                  f"(Rest aus Baseline uebernommen)")
+
+        # Carry-over fuer inaktive Piloten (keine Requests)
+        for uid in pilots_ids:
+            s = str(uid)
+            if uid not in active and s in base_app:
+                app_pilots[s] = base_app[s]
+                if s in base_levels:
+                    levels[s] = base_levels[s]
+
+        # Aktive Piloten frisch holen: 1x achievement/user je Pilot
+        def _fresh(uid):
+            ach = pilot_achievements(c, uid)
+            nm = pnames.get(uid) or (c.get(f"user/{uid}") or {}).get("name") or f"User {uid}"
+            ap_p = build_app_pilot(uid, nm, ach, base.get(str(uid)), multi, defs, window)
+            return uid, nm, ap_p, _levels_from_ach(ach)
+
+        if active:
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+                futs = {ex.submit(_fresh, uid): uid for uid in active}
+                for i, fut in enumerate(as_completed(futs), 1):
+                    uid, nm, ap_p, lv = fut.result()
+                    app_pilots[str(uid)] = ap_p
+                    levels[str(uid)] = {"name": nm, "b": lv}
+                    print(f"  [{i:>2}/{len(active)}] {nm:<26} "
+                          f"badgeCount={ap_p['badgeCount']:>2}  Kat={ap_p['badgeCategoryCount']:>2}  "
+                          f"Gesamt={ap_p['allTimeBadgeCount']:>3}  [Req:{c.n}]")
 
     if a.user:
         p = app_pilots[str(a.user)]
@@ -741,30 +873,31 @@ def main():
     pf_path = outdir / f"pilot-factors-{season-1}.json"
     hist_factors = load_pilot_factors(pf_path)
     print(f"Cup-Punkte: Pilotenfaktoren aus {pf_path.name} ({len(hist_factors)} Piloten)")
-    flights_all = []
+    # Cup-Punkte aus den bereits geladenen club-weiten Fluegen (keine weiteren Requests).
+    flights_all = club_flights
     totals = {}
     pts_by_uid = {}
-
-    def _load_flights(uid):
-        nm = app_pilots[str(uid)]["userName"]
-        return uid, nm, season_flights_full(c, uid, nm, window)
-
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futs = {ex.submit(_load_flights, uid): uid for uid in pilots_ids}
-        for fut in as_completed(futs):
-            uid, nm, ff = fut.result()
-            flights_all.extend(ff)
-            simple = [{
-                "date": str(f.get("scoring_date") or f.get("takeoff_time") or "")[:10],
-                "km": float((f.get("contest") or {}).get("distance") or 0),
-                "aircraft": (f.get("aircraft") or {}).get("name") or "Unbekannt",
-                "takeoff": (f.get("takeoff_airport") or {}).get("name") or "Unbekannt",
-                "copilot": (f.get("co_user") or {}).get("name") if f.get("co_user") else None,
-            } for f in ff]
-            tp = cup_total_points(simple, nm, hist_factors)
-            if tp > 0:
-                totals[nm] = tp
-                pts_by_uid[str(uid)] = {"name": nm, "points": round(tp, 2)}
+    by_uid = {}
+    for f in flights_all:
+        uid = (f.get("user") or {}).get("id")
+        if uid is None:
+            continue
+        by_uid.setdefault(int(uid), []).append(f)
+    for uid, ff in by_uid.items():
+        # Name fuer die Faktor-/Instruktor-Zuordnung: userName aus den Achievements
+        # bevorzugen (passt zu pilot-factors-*.json), sonst Flug-Name.
+        nm = (app_pilots.get(str(uid), {}) or {}).get("userName") or pnames.get(uid) or f"User {uid}"
+        simple = [{
+            "date": str(f.get("scoring_date") or f.get("takeoff_time") or "")[:10],
+            "km": float((f.get("contest") or {}).get("distance") or 0),
+            "aircraft": (f.get("aircraft") or {}).get("name") or "Unbekannt",
+            "takeoff": (f.get("takeoff_airport") or {}).get("name") or "Unbekannt",
+            "copilot": (f.get("co_user") or {}).get("name") if f.get("co_user") else None,
+        } for f in ff]
+        tp = cup_total_points(simple, nm, hist_factors)
+        if tp > 0:
+            totals[nm] = tp
+            pts_by_uid[str(uid)] = {"name": nm, "points": round(tp, 2)}
 
     # season-flights-<N>.json: Rohfluege fuer schnelles Laden in der App
     if not a.no_season_file:

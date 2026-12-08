@@ -10,12 +10,14 @@
 #   PROXY_URL = https://sgsaentiscup.vercel.app/api/proxy
 #   SEASON    = 2026        (aktuelle Saison; zum Saisonwechsel anpassen)
 # ------------------------------------------------------------------
-name: Hourly season badges
+name: Season badges (manuell, veraltet)
 
+# HINWEIS: Dieser stuendliche Lauf ist STILLGELEGT. Die Saison-Badges werden
+# jetzt vom Tageslauf (daily-snapshot.yml) miterzeugt. Der fruehere 2-Stunden-
+# Takt mit Pro-Pilot-Abfragen sprengt das WeGlide-Tageslimit (60/Tag) und ist
+# darum nur noch manuell ausloesbar (z. B. fuer gezielte Kontrollen).
 on:
-  schedule:
-    - cron: '0 */4 * * *'      # jede volle Stunde (UTC)
-  workflow_dispatch:          # zusätzlich manuell auslösbar
+  workflow_dispatch:          # nur noch manuell
 
 permissions:
   contents: write
@@ -45,16 +47,16 @@ jobs:
           restore-keys: |
             weglide-cache-${{ vars.SEASON }}-
 
+      # Direkter Zugriff mit API-Key (X-API-Key), kein oeffentlicher Proxy mehr.
       - name: Build season-badges JSON
         env:
-          PROXY: ${{ vars.PROXY_URL }}
+          WEGLIDE_API_KEY: ${{ secrets.WEGLIDE_API_KEY }}
           SEASON: ${{ vars.SEASON }}
         run: |
           python weglide_season_badges_club.py \
             --club 1281 \
             --season "$SEASON" \
             --hist-dir public/data \
-            --proxy "$PROXY" \
             --tool-json "public/data/season-badges-${SEASON}.json"
 
       - name: Commit if changed

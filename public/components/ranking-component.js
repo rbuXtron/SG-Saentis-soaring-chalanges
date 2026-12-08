@@ -105,14 +105,8 @@ async function enrichPodiumAvatars(container, top) {
     if (!p) continue;
     const uid = p.userId || p.user_id || p.id;
     if (!uid) continue;
-    if (!(p.avatar || p.image)) {
-      try {
-        const res = await fetch(`/api/proxy?path=user/${uid}`, { cache: 'force-cache' });
-        if (!res.ok) continue;
-        const u = await res.json();
-        if (u && u.image) p.avatar = u.image;   // am Objekt cachen
-      } catch (_) { continue; }
-    }
+    // Kein Live-Abruf mehr: Foto kommt aus den vorberechneten Daten (user.image).
+    if (!(p.avatar || p.image)) continue;
     const url = avatarUrl(p);
     if (!url) continue;
     const wrap = container.querySelector(`.cup-podium .pod[data-uid="${uid}"] .ava-wrap`);
