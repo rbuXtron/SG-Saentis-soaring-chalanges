@@ -8,6 +8,7 @@
 
 import { formatDateForDisplay } from '../utils/utils.js';
 import * as RankingDeltas from './ranking-deltas.js';
+import { getPilotPhoto } from '../services/pilot-photos.js';
 
 // ---------------------------------------------------------------------------
 // Badge-Level-Verlauf (badge-history-latest.json)
@@ -282,8 +283,12 @@ async function _btEnrichAvatars(el, top) {
         if (!p) continue;
         const uid = p.userId || p.user_id || p.id;
         if (!uid) continue;
-        // Kein Live-Abruf mehr: Foto kommt aus den vorberechneten Daten (user.image).
-        if (!(p.avatar || p.image)) continue;
+        // Foto aus den vorberechneten Daten; Fallback auf pilot-photos.json nach User-ID
+        // (deckt auch Altsaisons ohne user.image ab). Kein Live-WeGlide-Call.
+        if (!(p.avatar || p.image)) {
+            const im = await getPilotPhoto(uid);
+            if (im) p.avatar = im; else continue;
+        }
         const url = _btAvatarUrl(p);
         if (!url) continue;
         const wrap = el.querySelector(`.cup-podium .pod[data-uid="${uid}"] .ava-wrap`);

@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name  "sg-saentis-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/data/badge-levels public/data/badge-history-latest.json public/data/season-badges-*.json public/data/season-flights-*.json public/data/season-points-*.json public/data/badge-rank-snapshots.json public/data/points-rank-snapshots.json
+          git add public/data/badge-levels public/data/badge-history-latest.json public/data/season-badges-*.json public/data/season-flights-*.json public/data/season-points-*.json public/data/badge-rank-snapshots.json public/data/points-rank-snapshots.json public/data/pilot-photos.json
           [ -f public/data/badge-history-backfill.json ] && git add public/data/badge-history-backfill.json || true
           if git diff --cached --quiet; then
             echo "Keine Aenderungen."

@@ -282,6 +282,39 @@ def load_latest_levels(out_dir):
         return {}
 
 
+def update_pilot_photos(out_dir, club_flights, client, club, full):
+    """Pflegt pilot-photos.json ({uid(str): image-Pfad}) saison-uebergreifend.
+    Das Frontend nutzt das als Foto-Fallback nach User-ID, auch fuer Altsaisons,
+    deren Flugdateien noch kein user.image haben.
+      * aus user.image der Club-Fluege   -> 0 Requests
+      * bei --full oder leerer Datei zusaetzlich club/<id> (alle Mitglieder) -> 1 Request
+    Vorhandene Eintraege bleiben erhalten (nie loeschen)."""
+    path = Path(out_dir) / "pilot-photos.json"
+    try:
+        photos = json.loads(path.read_text("utf-8")) if path.exists() else {}
+        if not isinstance(photos, dict):
+            photos = {}
+    except Exception:
+        photos = {}
+    before = len(photos)
+    for f in club_flights:
+        u = f.get("user") or {}
+        uid, img = u.get("id"), u.get("image")
+        if uid is not None and img:
+            photos[str(uid)] = img
+    if full or before == 0:
+        data = client.get(f"club/{club}")
+        members = (data or {}).get("user") if isinstance(data, dict) else None
+        for m in (members or []):
+            if isinstance(m, dict) and m.get("id") is not None and m.get("image"):
+                photos[str(m["id"])] = m["image"]
+    try:
+        path.write_text(json.dumps(photos, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"💾 {path}   ({len(photos)} Fotos, +{len(photos) - before})")
+    except Exception as e:
+        print(f"⚠️ pilot-photos.json nicht schreibbar: {e}")
+
+
 # ---------------------------------------------------------------- App-Wertung (wie calculateUserSeasonBadgesWithConfig)
 def season_of(dstr):
     y, m = int(dstr[:4]), int(dstr[5:7])
@@ -942,6 +975,9 @@ def main():
     (lvdir / f"{today}.json").write_text(
         json.dumps({"date": today, "pilots": levels}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"💾 {lvdir / (today + '.json')}   (Light-Level-Snapshot, {len(levels)} Piloten)")
+
+    # ---- Pilotenfotos saison-uebergreifend pflegen (fuer Podium-Fotos) ----
+    update_pilot_photos(a.out_dir, club_flights, c, a.club, a.full)
 
     # ---- B) OPTIONAL Flug-Scan Backfill (einmalig, langsam) ----
     # Erzeugt den VOLLEN Level-Verlauf (auch Alt-Stufen vor Aufzeichnung) als
