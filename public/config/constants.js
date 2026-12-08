@@ -67,7 +67,8 @@ export const AIRCRAFT_DMST_INDEX = {
   "Mg 23 SL":76,
   "L-13 Blaník": 76,
   "Pilatus B4 FG": 76,
-  "Ventus 2cM 18m": 120
+  "Ventus 2cM 18m": 120,
+  "Nimbus 4DM" : 120
 };
 
 /**
@@ -212,14 +213,15 @@ export const FLIGHT_INSTRUCTORS = {
   "Sg Santis": 1.0,
   "Roman Bühler": 1.2,
   "Juerg Weiss": 2,
-  "Heinz Brem": 2
+  "Heinz Brem": 2,
+  "Rolf König": 1.2
 
 };
 
 // Historische Pilotenfaktoren
 export const HISTORICAL_PILOT_FACTORS = {
   "Guido Halter": 1.2,
-  "Roman Andreas Buehler": 1.2,
+  "Roman A. Buehler": 1.2,
   "Wolfgang Rapp": 1.2,
   "Martin Prusak": 1.4,
   "Rainer Ender": 1.4,
@@ -229,7 +231,8 @@ export const HISTORICAL_PILOT_FACTORS = {
   "Herbert Stoffel": 2.0,
   "Kurt Sauter": 2.0,
   "Pius Stolz": 1.6,
-  "DEFAULT": 4.0
+  "DEFAULT": 4.0,
+  "Rolf König": 1.2
 };
 
 // Startplatzfaktoren
