@@ -66,7 +66,8 @@ export const AIRCRAFT_DMST_INDEX = {
   "SG 38" : 22,
   "Mg 23 SL":76,
   "L-13 Blaník": 76,
-  "Pilatus B4 FG": 76
+  "Pilatus B4 FG": 76,
+  "Ventus 2cM 18m": 120
 };
 
 /**
