@@ -1,7 +1,7 @@
 {
   "season": 2027,
   "season_label": "2026/2027",
-  "generated": "2026-12-08 16:50",
+  "generated": "2026-12-08 17:10",
   "pilots": {
     "9793": {
       "userId": 9793,
@@ -58,21 +58,6 @@
       "weightedBadgeCount": 0,
       "allTimeBadgeCount": 17,
       "badgeCategoryCount": 0,
-      "multiLevelCount": 0,
-      "singleLevelCount": 0,
-      "flightsWithBadges": 0,
-      "flightsAnalyzed": 0
-    },
-    "26179": {
-      "userId": 26179,
-      "userName": "Stefan Volland",
-      "badges": [],
-      "seasonBadges": [],
-      "seasonBadgeCount": 0,
-      "badgeCount": 0,
-      "weightedBadgeCount": 0.0,
-      "badgeCategoryCount": 0,
-      "allTimeBadgeCount": 17,
       "multiLevelCount": 0,
       "singleLevelCount": 0,
       "flightsWithBadges": 0,
@@ -176,6 +161,21 @@
       "multiLevelCount": 1,
       "singleLevelCount": 0,
       "flightsWithBadges": 1,
+      "flightsAnalyzed": 0
+    },
+    "26179": {
+      "userId": 26179,
+      "userName": "Stefan Volland",
+      "badges": [],
+      "seasonBadges": [],
+      "seasonBadgeCount": 0,
+      "badgeCount": 0,
+      "weightedBadgeCount": 0.0,
+      "badgeCategoryCount": 0,
+      "allTimeBadgeCount": 17,
+      "multiLevelCount": 0,
+      "singleLevelCount": 0,
+      "flightsWithBadges": 0,
       "flightsAnalyzed": 0
     },
     "9604": {

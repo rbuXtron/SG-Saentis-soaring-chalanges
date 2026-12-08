@@ -1,17 +1,176 @@
 {
   "season": 2027,
   "season_label": "2026/2027",
-  "generated": "2026-10-06 14:55",
+  "generated": "2026-12-08 17:10",
   "flights": [
     {
-      "id": 1250544,
-      "scoring_date": "2026-10-04",
-      "takeoff_time": "2026-10-04T11:43:44+00:00",
-      "landing_time": "2026-10-04T12:49:03+00:00",
+      "id": 1262091,
+      "scoring_date": "2026-11-15",
+      "takeoff_time": "2026-11-15T13:00:12+00:00",
+      "landing_time": "2026-11-15T14:48:04+00:00",
       "contest": {
-        "distance": 37.37,
-        "speed": 43.45,
-        "points": 36.41
+        "distance": 55.99,
+        "speed": 33.48,
+        "points": 55.11
+      },
+      "aircraft": {
+        "name": "Duo Discus XL"
+      },
+      "takeoff_airport": {
+        "name": "Bad Ragaz"
+      },
+      "co_user": null,
+      "story": [],
+      "user": {
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
+      }
+    },
+    {
+      "id": 1262086,
+      "scoring_date": "2026-11-15",
+      "takeoff_time": "2026-11-15T10:33:49+00:00",
+      "landing_time": "2026-11-15T12:50:03+00:00",
+      "contest": {
+        "distance": 38.66,
+        "speed": 18.06,
+        "points": 36.86
+      },
+      "aircraft": {
+        "name": "Duo Discus XL"
+      },
+      "takeoff_airport": {
+        "name": "Bad Ragaz"
+      },
+      "co_user": {
+        "name": "Guido Halter"
+      },
+      "story": [
+        "29951/images/whThGTQL7FqUsXwFap5AL5Ys_small.jpg",
+        "29951/images/WyZe7WNDBjTG7OhTYHTryb39_small.jpg",
+        "29951/images/RLo3pVPfLa1efP6vXBKMcIyi_small.jpg"
+      ],
+      "user": {
+        "id": 29951,
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
+      }
+    },
+    {
+      "id": 1261704,
+      "scoring_date": "2026-11-14",
+      "takeoff_time": "2026-11-14T10:39:51+00:00",
+      "landing_time": "2026-11-14T11:04:32+00:00",
+      "contest": {
+        "distance": 24.37,
+        "speed": 139.48,
+        "points": 37.56
+      },
+      "aircraft": {
+        "name": "MDM-1 Fox"
+      },
+      "takeoff_airport": {
+        "name": "Hohenems-Dornbirn"
+      },
+      "co_user": {
+        "name": "Guido Halter"
+      },
+      "story": [
+        "29951/images/pcR7ptfDkcFkMuV3jK1wbeQt.jpg"
+      ],
+      "user": {
+        "id": 29951,
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
+      }
+    },
+    {
+      "id": 1261703,
+      "scoring_date": "2026-11-14",
+      "takeoff_time": "2026-11-14T09:28:56+00:00",
+      "landing_time": "2026-11-14T09:46:12+00:00",
+      "contest": {
+        "distance": 10.97,
+        "speed": 126.58,
+        "points": 17.62
+      },
+      "aircraft": {
+        "name": "MDM-1 Fox"
+      },
+      "takeoff_airport": {
+        "name": "Hohenems-Dornbirn"
+      },
+      "co_user": {
+        "name": "Guido Halter"
+      },
+      "story": [
+        "29951/images/EXIhPWktH0mVeTnfmV1A3qve_small.jpg",
+        "29951/images/geVWxcTk2hCVYiyiW5kwHShF_small.jpg"
+      ],
+      "user": {
+        "id": 29951,
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
+      }
+    },
+    {
+      "id": 1261706,
+      "scoring_date": "2026-11-14",
+      "takeoff_time": "2026-11-14T10:04:06+00:00",
+      "landing_time": "2026-11-14T10:20:26+00:00",
+      "contest": {
+        "distance": 9.28,
+        "speed": 133.1,
+        "points": 15.69
+      },
+      "aircraft": {
+        "name": "MDM-1 Fox"
+      },
+      "takeoff_airport": {
+        "name": "Hohenems-Dornbirn"
+      },
+      "co_user": null,
+      "story": [],
+      "user": {
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
+      }
+    },
+    {
+      "id": 1252544,
+      "scoring_date": "2026-10-10",
+      "takeoff_time": "2026-10-10T13:28:53+00:00",
+      "landing_time": "2026-10-10T13:30:57+00:00",
+      "contest": {
+        "distance": 2.63,
+        "speed": 101.81,
+        "points": 3.09
+      },
+      "aircraft": {
+        "name": "Duo Discus"
+      },
+      "takeoff_airport": {
+        "name": "Bern-Belp"
+      },
+      "co_user": null,
+      "story": [],
+      "user": {
+        "id": 37273,
+        "name": "Stefanie  Hautle",
+        "image": "37273/profile/LAvrJRDLWzbC8evNnahXjR63.jpg"
+      }
+    },
+    {
+      "id": 1251625,
+      "scoring_date": "2026-10-07",
+      "takeoff_time": "2026-10-07T11:48:16+00:00",
+      "landing_time": "2026-10-07T12:36:58+00:00",
+      "contest": {
+        "distance": 31.67,
+        "speed": 111.67,
+        "points": 29.03
       },
       "aircraft": {
         "name": "Discus 2cT 18m"
@@ -22,58 +181,59 @@
       "co_user": null,
       "story": [],
       "user": {
-        "id": 10830,
-        "name": "Marcel Spirig"
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
       }
     },
     {
-      "id": 1248868,
-      "scoring_date": "2026-10-01",
-      "takeoff_time": "2026-10-01T14:10:57+00:00",
-      "landing_time": "2026-10-01T14:32:03+00:00",
+      "id": 1251700,
+      "scoring_date": "2026-10-07",
+      "takeoff_time": "2026-10-07T12:33:24+00:00",
+      "landing_time": "2026-10-07T12:54:03+00:00",
       "contest": {
-        "distance": 13.22,
-        "speed": 111.2,
-        "points": 22.2
+        "distance": 16.96,
+        "speed": 88.87,
+        "points": 17.42
       },
       "aircraft": {
-        "name": "MDM-1 Fox"
+        "name": "Discus 2b"
       },
       "takeoff_airport": {
-        "name": "Hohenems-Dornbirn"
+        "name": "St Gallen-Altenrhein"
       },
-      "co_user": {
-        "name": "Guido Halter"
-      },
-      "story": [],
+      "co_user": null,
+      "story": [
+        "26179/images/zLefZTen7vPIKpo0k3opEdGh.jpg"
+      ],
       "user": {
-        "id": 17293,
-        "name": "Andreas Graf"
+        "id": 26179,
+        "name": "Stefan Volland",
+        "image": "26179/profile/TDcrTywrQBwV5qItiijm1hE9.jpg"
       }
     },
     {
-      "id": 1248869,
-      "scoring_date": "2026-10-01",
-      "takeoff_time": "2026-10-01T15:58:25+00:00",
-      "landing_time": "2026-10-01T16:19:26+00:00",
+      "id": 1251644,
+      "scoring_date": "2026-10-07",
+      "takeoff_time": "2026-10-07T14:11:36+00:00",
+      "landing_time": "2026-10-07T14:27:08+00:00",
       "contest": {
-        "distance": 9.91,
-        "speed": 106.18,
-        "points": 16.51
+        "distance": 12.86,
+        "speed": 87.52,
+        "points": 14.31
       },
       "aircraft": {
-        "name": "MDM-1 Fox"
+        "name": "DG 500 20m"
       },
       "takeoff_airport": {
-        "name": "Hohenems-Dornbirn"
+        "name": "St Gallen-Altenrhein"
       },
-      "co_user": {
-        "name": "Guido Halter"
-      },
+      "co_user": null,
       "story": [],
       "user": {
-        "id": 17293,
-        "name": "Andreas Graf"
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
       }
     },
     {
@@ -100,7 +260,32 @@
       ],
       "user": {
         "id": 9793,
-        "name": "Werner Rissi"
+        "name": "Werner Rissi",
+        "image": "9793/profile/WqXcvfKUU0BxoFST0m6Hh7EB.jpg"
+      }
+    },
+    {
+      "id": 1250544,
+      "scoring_date": "2026-10-04",
+      "takeoff_time": "2026-10-04T11:43:44+00:00",
+      "landing_time": "2026-10-04T12:49:03+00:00",
+      "contest": {
+        "distance": 37.37,
+        "speed": 43.45,
+        "points": 36.41
+      },
+      "aircraft": {
+        "name": "Discus 2cT 18m"
+      },
+      "takeoff_airport": {
+        "name": "St Gallen-Altenrhein"
+      },
+      "co_user": null,
+      "story": [],
+      "user": {
+        "id": 10830,
+        "name": "Marcel Spirig",
+        "image": "10830/profile/w4fAUmETykZ5QjypsTffoJT3.jpg"
       }
     },
     {
@@ -123,7 +308,8 @@
       "story": [],
       "user": {
         "id": 29951,
-        "name": "Johannes Widmer"
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
       }
     },
     {
@@ -146,7 +332,8 @@
       "story": [],
       "user": {
         "id": 29951,
-        "name": "Johannes Widmer"
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
       }
     },
     {
@@ -169,7 +356,34 @@
       "story": [],
       "user": {
         "id": 29951,
-        "name": "Johannes Widmer"
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
+      }
+    },
+    {
+      "id": 1249181,
+      "scoring_date": "2026-10-03",
+      "takeoff_time": "2026-10-03T08:33:49+00:00",
+      "landing_time": "2026-10-03T09:12:09+00:00",
+      "contest": {
+        "distance": 25.19,
+        "speed": 53.22,
+        "points": 27.66
+      },
+      "aircraft": {
+        "name": "DG 500 20m"
+      },
+      "takeoff_airport": {
+        "name": "St Gallen-Altenrhein"
+      },
+      "co_user": {
+        "name": "Mert Tasdemir"
+      },
+      "story": [],
+      "user": {
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
       }
     },
     {
@@ -196,7 +410,8 @@
       ],
       "user": {
         "id": 26179,
-        "name": "Stefan Volland"
+        "name": "Stefan Volland",
+        "image": "26179/profile/TDcrTywrQBwV5qItiijm1hE9.jpg"
       }
     },
     {
@@ -222,82 +437,56 @@
       ],
       "user": {
         "id": 26179,
-        "name": "Stefan Volland"
+        "name": "Stefan Volland",
+        "image": "26179/profile/TDcrTywrQBwV5qItiijm1hE9.jpg"
       }
     },
     {
-      "id": 1248728,
-      "scoring_date": "2026-10-01",
-      "takeoff_time": "2026-10-01T16:29:04+00:00",
-      "landing_time": "2026-10-01T16:48:42+00:00",
-      "contest": {
-        "distance": 13.54,
-        "speed": 147.71,
-        "points": 21.76
-      },
-      "aircraft": {
-        "name": "MDM-1 Fox"
-      },
-      "takeoff_airport": {
-        "name": "Hohenems-Dornbirn"
-      },
-      "co_user": {
-        "name": "Guido Halter"
-      },
-      "story": [],
-      "user": {
-        "id": 26179,
-        "name": "Stefan Volland"
-      }
-    },
-    {
-      "id": 1248727,
-      "scoring_date": "2026-10-01",
-      "takeoff_time": "2026-10-01T15:29:32+00:00",
-      "landing_time": "2026-10-01T15:48:56+00:00",
-      "contest": {
-        "distance": 13.38,
-        "speed": 124.14,
-        "points": 21.16
-      },
-      "aircraft": {
-        "name": "MDM-1 Fox"
-      },
-      "takeoff_airport": {
-        "name": "Hohenems-Dornbirn"
-      },
-      "co_user": {
-        "name": "Guido Halter"
-      },
-      "story": [],
-      "user": {
-        "id": 26179,
-        "name": "Stefan Volland"
-      }
-    },
-    {
-      "id": 1249181,
+      "id": 1249758,
       "scoring_date": "2026-10-03",
-      "takeoff_time": "2026-10-03T08:33:49+00:00",
-      "landing_time": "2026-10-03T09:12:09+00:00",
+      "takeoff_time": "2026-10-03T09:17:00+00:00",
+      "landing_time": "2026-10-03T09:42:04+00:00",
       "contest": {
-        "distance": 25.19,
-        "speed": 53.22,
-        "points": 27.66
+        "distance": 21.58,
+        "speed": 79.84,
+        "points": 21.65
       },
       "aircraft": {
-        "name": "DG 500 20m"
+        "name": "Discus 2cT 18m"
       },
       "takeoff_airport": {
         "name": "St Gallen-Altenrhein"
       },
-      "co_user": {
-        "name": "Mert Tasdemir"
-      },
+      "co_user": null,
       "story": [],
       "user": {
-        "id": 9604,
-        "name": "Guido Halter"
+        "id": 10842,
+        "name": "Herbert Stoffel",
+        "image": "10842/profile/OnRcBh5y2F9F4i2imHluUNKS.jpg"
+      }
+    },
+    {
+      "id": 1249759,
+      "scoring_date": "2026-10-03",
+      "takeoff_time": "2026-10-03T11:56:59+00:00",
+      "landing_time": "2026-10-03T12:33:28+00:00",
+      "contest": {
+        "distance": 15.15,
+        "speed": 67.58,
+        "points": 14.67
+      },
+      "aircraft": {
+        "name": "Discus 2cT 18m"
+      },
+      "takeoff_airport": {
+        "name": "St Gallen-Altenrhein"
+      },
+      "co_user": null,
+      "story": [],
+      "user": {
+        "id": 10842,
+        "name": "Herbert Stoffel",
+        "image": "10842/profile/OnRcBh5y2F9F4i2imHluUNKS.jpg"
       }
     },
     {
@@ -321,8 +510,9 @@
       },
       "story": [],
       "user": {
-        "id": 9604,
-        "name": "Guido Halter"
+        "id": 17293,
+        "name": "Andreas Graf",
+        "image": null
       }
     },
     {
@@ -346,8 +536,9 @@
       },
       "story": [],
       "user": {
-        "id": 9604,
-        "name": "Guido Halter"
+        "id": 26179,
+        "name": "Stefan Volland",
+        "image": "26179/profile/TDcrTywrQBwV5qItiijm1hE9.jpg"
       }
     },
     {
@@ -371,8 +562,9 @@
       },
       "story": [],
       "user": {
-        "id": 9604,
-        "name": "Guido Halter"
+        "id": 26179,
+        "name": "Stefan Volland",
+        "image": "26179/profile/TDcrTywrQBwV5qItiijm1hE9.jpg"
       }
     },
     {
@@ -396,8 +588,9 @@
       },
       "story": [],
       "user": {
-        "id": 9604,
-        "name": "Guido Halter"
+        "id": 17293,
+        "name": "Andreas Graf",
+        "image": null
       }
     },
     {
@@ -422,53 +615,8 @@
       "story": [],
       "user": {
         "id": 9604,
-        "name": "Guido Halter"
-      }
-    },
-    {
-      "id": 1249758,
-      "scoring_date": "2026-10-03",
-      "takeoff_time": "2026-10-03T09:17:00+00:00",
-      "landing_time": "2026-10-03T09:42:04+00:00",
-      "contest": {
-        "distance": 21.58,
-        "speed": 79.84,
-        "points": 21.65
-      },
-      "aircraft": {
-        "name": "Discus 2cT 18m"
-      },
-      "takeoff_airport": {
-        "name": "St Gallen-Altenrhein"
-      },
-      "co_user": null,
-      "story": [],
-      "user": {
-        "id": 10842,
-        "name": "Herbert Stoffel"
-      }
-    },
-    {
-      "id": 1249759,
-      "scoring_date": "2026-10-03",
-      "takeoff_time": "2026-10-03T11:56:59+00:00",
-      "landing_time": "2026-10-03T12:33:28+00:00",
-      "contest": {
-        "distance": 15.15,
-        "speed": 67.58,
-        "points": 14.67
-      },
-      "aircraft": {
-        "name": "Discus 2cT 18m"
-      },
-      "takeoff_airport": {
-        "name": "St Gallen-Altenrhein"
-      },
-      "co_user": null,
-      "story": [],
-      "user": {
-        "id": 10842,
-        "name": "Herbert Stoffel"
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
       }
     }
   ]
