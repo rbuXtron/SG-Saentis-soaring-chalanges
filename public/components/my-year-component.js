@@ -7,6 +7,7 @@
  */
 
 import { formatNumber, formatDateForDisplay } from '../utils/utils.js';
+import { getPilotPhoto } from '../services/pilot-photos.js';
 
 const LS_KEY = 'sgMyYearPilot';
 
@@ -44,8 +45,13 @@ function initialsOf(name) {
 
 async function loadPhoto(pilot, imgEl) {
   if (!imgEl) return;
-  // Kein Live-Abruf mehr: Foto kommt aus den vorberechneten Daten (user.image).
+  // Foto aus den vorberechneten Daten; Fallback auf pilot-photos.json nach User-ID
+  // (deckt auch Altsaisons ohne user.image ab). Kein Live-WeGlide-Call.
   let img = pilot.avatar || pilot.image;
+  if (!img) {
+    const uid = pilot.userId || pilot.user_id || pilot.id;
+    img = await getPilotPhoto(uid);
+  }
   if (!img) return;
   const url = /^https?:\/\//.test(img) ? img : 'https://weglidefiles.b-cdn.net/' + String(img).replace(/^\/+/, '');
   imgEl.onerror = () => imgEl.remove();
