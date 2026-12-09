@@ -74,9 +74,13 @@ function metrics(pilot) {
     if (!bestWg || (f.originalPoints || 0) > bestWg.pts) bestWg = { pts: f.originalPoints || 0, date: f.date };
   });
 
-  const bestDist = pilot.bestDistance || 0;
-  const prevBestDist = Math.max(0, bestDist - (pilot.seasonBestDistance || 0));
-  return { totalKm, hours, longest, fastest, bestWg, bestDist, prevBestDist, flights: all.length };
+  // factorBest = die für den Pilotenfaktor relevante Distanz (max aus Vorsaison und
+  // dieser Saison; der Faktor darf nur besser werden). bestDist = die tatsächliche
+  // beste Distanz DIESER Saison (längster Flug). prevBestDist = Vorsaison-Bestdistanz.
+  const factorBest = pilot.bestDistance || 0;
+  const prevBestDist = Math.max(0, factorBest - (pilot.seasonBestDistance || 0));
+  const bestDist = longest ? (longest.km || 0) : 0;
+  return { totalKm, hours, longest, fastest, bestWg, bestDist, factorBest, prevBestDist, flights: all.length };
 }
 
 const TIERS = [[50, 4.0], [100, 3.0], [300, 2.0], [500, 1.6], [700, 1.4], [1000, 1.2], [Infinity, 1.0]];
@@ -187,7 +191,7 @@ function renderDetail(host, p, rank, seasonYear) {
   if (!host) return;
   const m = metrics(p);
   const prevPts = (_prevPoints && _prevPoints[p.name]) || 0;
-  const goal = nextFactorGoal(m.bestDist);
+  const goal = nextFactorGoal(m.factorBest);
   const seasonKmDelta = m.bestDist - m.prevBestDist;
 
   const CDN = 'https://weglidefiles.b-cdn.net/';
@@ -254,9 +258,9 @@ function renderDetail(host, p, rank, seasonYear) {
         <div class="my-kv"><span class="lab">vs. Vorsaison</span><span class="val">${deltaBadge(m.bestDist, m.prevBestDist, ' km')}</span></div>
         ${goal ? `
         <div class="my-prog">
-          <div class="meta"><span>Nächster Faktor ${goal.factor.toFixed(1)}</span><span><b>${nf(Math.round(m.bestDist))}</b> / ${nf(goal.goal)} km</span></div>
-          <div class="my-pbar"><i style="width:${Math.min(100, Math.round(m.bestDist / goal.goal * 100))}%"></i></div>
-          <div class="my-x">Noch <b class="tnum">${nf(Math.max(0, Math.round(goal.goal - m.bestDist)))}</b> km bis Faktor ${goal.factor.toFixed(1)}</div>
+          <div class="meta"><span>Nächster Faktor ${goal.factor.toFixed(1)}</span><span><b>${nf(Math.round(m.factorBest))}</b> / ${nf(goal.goal)} km</span></div>
+          <div class="my-pbar"><i style="width:${Math.min(100, Math.round(m.factorBest / goal.goal * 100))}%"></i></div>
+          <div class="my-x">Noch <b class="tnum">${nf(Math.max(0, Math.round(goal.goal - m.factorBest)))}</b> km bis Faktor ${goal.factor.toFixed(1)}</div>
         </div>` : `<div class="my-x" style="color:var(--my-green)">🏆 Bester Faktor erreicht</div>`}
       </div>
       <div class="my-card">
