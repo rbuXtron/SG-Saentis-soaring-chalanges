@@ -1,8 +1,60 @@
 {
   "season": 2027,
   "season_label": "2026/2027",
-  "generated": "2026-12-12 11:16",
+  "generated": "2026-12-12 15:27",
   "flights": [
+    {
+      "id": 1269692,
+      "scoring_date": "2026-12-12",
+      "takeoff_time": "2026-12-12T10:25:39Z",
+      "landing_time": "2026-12-12T10:43:25Z",
+      "contest": {
+        "distance": 13.03,
+        "speed": 136.76,
+        "points": 20.9
+      },
+      "aircraft": {
+        "name": "MDM-1 Fox"
+      },
+      "takeoff_airport": {
+        "name": "Hohenems-Dornbirn"
+      },
+      "co_user": {
+        "name": "Susi Halter"
+      },
+      "story": [],
+      "user": {
+        "id": 9604,
+        "name": "Guido Halter",
+        "image": "9604/profile/K0eIBCliFshJ8fJSIXE76R4B.jpg"
+      }
+    },
+    {
+      "id": 1269680,
+      "scoring_date": "2026-12-12",
+      "takeoff_time": "2026-12-12T09:47:23Z",
+      "landing_time": "2026-12-12T10:06:50Z",
+      "contest": {
+        "distance": 11.64,
+        "speed": 105.29,
+        "points": 18.53
+      },
+      "aircraft": {
+        "name": "MDM-1 Fox"
+      },
+      "takeoff_airport": {
+        "name": "Hohenems-Dornbirn"
+      },
+      "co_user": {
+        "name": "Guido Halter"
+      },
+      "story": [],
+      "user": {
+        "id": 29951,
+        "name": "Johannes Widmer",
+        "image": "29951/profile/gD8JifIhzIQmnp3nuVv0Jptq.jpg"
+      }
+    },
     {
       "id": 1262091,
       "scoring_date": "2026-11-15",

@@ -1,38 +1,8 @@
 {
   "season": 2027,
   "season_label": "2026/2027",
-  "generated": "2026-12-12 11:16",
+  "generated": "2026-12-12 15:27",
   "pilots": {
-    "9604": {
-      "userId": 9604,
-      "userName": "Guido Halter",
-      "badges": [],
-      "seasonBadges": [],
-      "seasonBadgeCount": 0,
-      "badgeCount": 0,
-      "weightedBadgeCount": 0.0,
-      "badgeCategoryCount": 0,
-      "allTimeBadgeCount": 85,
-      "multiLevelCount": 0,
-      "singleLevelCount": 0,
-      "flightsWithBadges": 0,
-      "flightsAnalyzed": 0
-    },
-    "29951": {
-      "userId": 29951,
-      "userName": "Johannes Widmer",
-      "badges": [],
-      "seasonBadges": [],
-      "seasonBadgeCount": 0,
-      "badgeCount": 0,
-      "weightedBadgeCount": 0.0,
-      "badgeCategoryCount": 0,
-      "allTimeBadgeCount": 30,
-      "multiLevelCount": 0,
-      "singleLevelCount": 0,
-      "flightsWithBadges": 0,
-      "flightsAnalyzed": 0
-    },
     "37273": {
       "userId": 37273,
       "userName": "Stefanie  Hautle",
@@ -191,6 +161,106 @@
       "multiLevelCount": 0,
       "singleLevelCount": 0,
       "flightsWithBadges": 0,
+      "flightsAnalyzed": 0
+    },
+    "29951": {
+      "userId": 29951,
+      "userName": "Johannes Widmer",
+      "badges": [],
+      "seasonBadges": [],
+      "seasonBadgeCount": 0,
+      "badgeCount": 0,
+      "weightedBadgeCount": 0.0,
+      "badgeCategoryCount": 0,
+      "allTimeBadgeCount": 30,
+      "multiLevelCount": 0,
+      "singleLevelCount": 0,
+      "flightsWithBadges": 0,
+      "flightsAnalyzed": 0
+    },
+    "9604": {
+      "userId": 9604,
+      "userName": "Guido Halter",
+      "badges": [
+        {
+          "badge_id": "sky_streak",
+          "name": "Sky Streak",
+          "description": "Fliege mindestens einmal pro Monat für x Monate in Folge",
+          "logo": "badge/sky_streak.webp",
+          "level": 4,
+          "points": 1,
+          "seasonPoints": 1,
+          "type": "multi-level",
+          "detail": "Level 3→4",
+          "value": 24.0,
+          "flight_id": 1269692,
+          "achieved_at": "2026-12-12",
+          "badge": {
+            "id": "sky_streak",
+            "name": "Sky Streak",
+            "logo": "badge/sky_streak.webp",
+            "description": "Fliege mindestens einmal pro Monat für x Monate in Folge",
+            "values": [
+              6.0,
+              12.0,
+              18.0,
+              24.0,
+              36.0
+            ],
+            "points": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ],
+      "seasonBadges": [
+        {
+          "badge_id": "sky_streak",
+          "name": "Sky Streak",
+          "description": "Fliege mindestens einmal pro Monat für x Monate in Folge",
+          "logo": "badge/sky_streak.webp",
+          "level": 4,
+          "points": 1,
+          "seasonPoints": 1,
+          "type": "multi-level",
+          "detail": "Level 3→4",
+          "value": 24.0,
+          "flight_id": 1269692,
+          "achieved_at": "2026-12-12",
+          "badge": {
+            "id": "sky_streak",
+            "name": "Sky Streak",
+            "logo": "badge/sky_streak.webp",
+            "description": "Fliege mindestens einmal pro Monat für x Monate in Folge",
+            "values": [
+              6.0,
+              12.0,
+              18.0,
+              24.0,
+              36.0
+            ],
+            "points": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ],
+      "seasonBadgeCount": 1,
+      "badgeCount": 1,
+      "weightedBadgeCount": 4.32,
+      "badgeCategoryCount": 1,
+      "allTimeBadgeCount": 86,
+      "multiLevelCount": 1,
+      "singleLevelCount": 0,
+      "flightsWithBadges": 1,
       "flightsAnalyzed": 0
     }
   }
