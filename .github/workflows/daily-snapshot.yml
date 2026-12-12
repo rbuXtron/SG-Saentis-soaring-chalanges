@@ -5,7 +5,11 @@ name: Daily Badge Snapshot
 # fuer Bewegung (▲/▼) und "Aufsteiger der Woche".
 on:
   schedule:
-    - cron: "30 21 * * *"   # 21:30 UTC = 22:30/23:30 CH — nach Flugende
+    # Tagsüber alle 3 h ab 15:00 CH (14/17/20 UTC) — zeigt die Flüge des Tages laufend.
+    # Hinweis: GitHub-Cron ist UTC; im Sommer (CEST) sind das 16/19/21 CH.
+    - cron: "0 14,17,20 * * *"
+    # Abschluss nach Flugende (22:30 CH). Sonntags macht dieser Lauf den Voll-Abgleich.
+    - cron: "30 21 * * *"
   workflow_dispatch:         # manuell ausloesbar
 
 permissions:
@@ -44,8 +48,10 @@ jobs:
         env:
           WEGLIDE_API_KEY: ${{ secrets.WEGLIDE_API_KEY }}
         run: |
+          # Voll-Abgleich nur EINMAL pro Woche: Sonntag im 21:30-UTC-Lauf.
+          # (Sonst würden alle Sonntags-Läufe --full machen und das Tagesbudget sprengen.)
           FULL=""
-          [ "$(date -u +%u)" = "7" ] && FULL="--full"
+          if [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" = "21" ]; then FULL="--full"; fi
           python weglide_snapshot_club.py \
             --club 1281 \
             --out-dir public/data \
